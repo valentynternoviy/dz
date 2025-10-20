@@ -1,0 +1,14 @@
+{% extends 'products/layout.html' %}
+
+{% block content %}
+<div>
+    <h1>Оновлення даних про товар</h1>
+    <form method="post">
+        {% csrf_token %}
+        
+        {{ form.as_p }}
+        
+        <button type="submit">Оновити</button>
+    </form>
+</div>
+{% endblock %}

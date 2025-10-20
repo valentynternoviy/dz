@@ -1,0 +1,23 @@
+{% extends 'products/layout.html' %}
+
+{% block content %}
+<div>
+    <h1>Додавання товару</h1>
+    <form method="post">
+        {% csrf_token %}
+        <label for="{{ form.title.id_for_label }}">Назва:</label>
+        {{ form.title }}<br><br>
+        
+        <label for="{{ form.price.id_for_label }}">Ціна:</label>
+        {{ form.price }}<br><br>
+        
+        <label for="{{ form.product_qty.id_for_label }}">Кількість:</label>
+        {{ form.product_qty }}<br><br>
+        
+        <label for="{{ form.category.id_for_label }}">Категорія:</label>
+        {{ form.category }}<br><br>
+
+        <button type="submit">Додати товар</button>
+    </form>
+</div>
+{% endblock %}

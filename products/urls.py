@@ -2,10 +2,13 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-    # Головна сторінка нашого застосунку (.../products/)
-    # Тепер вона буде показувати список КАТЕГОРІЙ
     path('', views.categories_list, name='categories-list'),
+    path('all/', views.ProductListView.as_view(), name='products-list'),
+    path('create/', views.create_product, name='product-create'),
 
-    # Нова сторінка для товарів (.../products/all/)
-    path('all/', views.products_list, name='products-list'),
+        path('<slug:slug>/', views.ProductDetailView.as_view(), name='product-detail'),
+    
+        path('update/<slug:slug>/', views.ProductUpdateView.as_view(), name='product-update'),
+
+        path('delete/<slug:slug>/', views.ProductDeleteView.as_view(), name='product-delete'),
 ]

@@ -1,0 +1,14 @@
+{% extends 'products/layout.html' %}
+
+{% block content %}
+<div>
+    <h1>Видалення товару</h1>
+    <form method="post">
+        {% csrf_token %}
+        <p>Ви дійсно хочете видалити товар: "{{ product.title }}"?</p>
+        
+        <button type="submit" style="background-color: #d9534f;">Так, видалити</button>
+        <a href="{% url 'product-detail' product.slug %}"><button type="button">Ні, скасувати</button></a>
+    </form>
+</div>
+{% endblock %}

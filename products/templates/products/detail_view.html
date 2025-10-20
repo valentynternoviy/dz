@@ -1,0 +1,18 @@
+{% extends 'products/layout.html' %}
+
+{% block content %}
+<div>
+    <h2>{{ product.title }}</h2>
+    <h4>Категорія: {{ product.category }}</h4>
+    <p><b>Ціна:</b> {{ product.price }} грн</p>
+    <p><b>В наявності:</b> {{ product.product_qty }} шт.</p>
+    <p><b>Кількість переглядів:</b> {{ product.reviews_qty }}</p>
+    
+    <hr>
+    <a href="{% url 'product-update' product.slug %}"><button>Оновити</button></a>
+    <a href="{% url 'product-delete' product.slug %}"><button style="background-color: #d9534f;">Видалити</button></a>
+    <br><br>
+    
+    <a href="{% url 'products-list' %}">Назад до списку товарів</a>
+</div>
+{% endblock %}
