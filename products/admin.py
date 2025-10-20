@@ -1,3 +1,6 @@
 from django.contrib import admin
+from .models import Category, Product # Імпортуємо наші моделі
 
-# Register your models here.
+# Реєструємо моделі в адмін-панелі
+admin.site.register(Category)
+admin.site.register(Product)
