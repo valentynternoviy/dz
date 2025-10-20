@@ -1,12 +1,16 @@
-from django.http import HttpResponse
-from .models import Category # Імпортуємо нашу модель
+from django.shortcuts import render
+from .models import Category, Product # Імпортуємо обидві моделі
 
-def index(request):
-    # 1. Отримуємо всі об'єкти (записи) з таблиці Category
+# Ця функція буде обробляти сторінку категорій
+def categories_list(request):
+    # Беремо всі категорії з бази даних
     categories = Category.objects.all()
+    # "Малюємо" HTML-шаблон, передаючи йому список категорій
+    return render(request, 'products/categories.html', {'categories': categories})
 
-    # 2. Створюємо рядок, де кожна категорія буде з нового рядка (через <br>)
-    response_string = '<br>'.join([str(category) for category in categories])
-
-    # 3. Повертаємо цей рядок як HTML-відповідь
-    return HttpResponse(response_string)
+# Ця функція буде обробляти сторінку товарів
+def products_list(request):
+    # Беремо всі товари з бази даних
+    products = Product.objects.all()
+    # "Малюємо" HTML-шаблон, передаючи йому список товарів
+    return render(request, 'products/products_list.html', {'products': products})

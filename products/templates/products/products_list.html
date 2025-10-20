@@ -1,0 +1,25 @@
+{% extends 'products/layout.html' %}
+
+{% block content %}
+    <h2>Список наших товарів</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Назва</th>
+                <th>Категорія</th>
+                <th>Ціна</th>
+                <th>Кількість</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+            <tr>
+                <td>{{ product.title }}</td>
+                <td>{{ product.category }}</td>
+                <td>{{ product.price }} грн</td>
+                <td>{{ product.product_qty }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
