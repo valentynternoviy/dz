@@ -36,6 +36,9 @@ DEBUG = os.getenv("DEBUG", "False") == "True"
 # Читаємо з .env і розбиваємо рядок на список
 ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "").split(",")
 
+CSRF_TRUSTED_ORIGINS = [
+    "https://web-production-21937.up.railway.app",
+]
 
 # Application definition
 
