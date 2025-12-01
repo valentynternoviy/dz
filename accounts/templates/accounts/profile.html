@@ -1,0 +1,24 @@
+{% extends "accounts/layout.html" %}
+
+{% block content %}
+    <h2>Профіль: {{ user.username }}</h2>
+    
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <fieldset>
+            <legend>Дані Акаунта</legend>
+            {{ u_form.as_p }}
+        </fieldset>
+        
+        <fieldset>
+            <legend>Дані Профілю</legend>
+            {% if user.profile.avatar %}
+                <img src="{{ user.profile.avatar.url }}" width="150">
+            {% endif %}
+            {{ p_form.as_p }}
+        </fieldset>
+        
+        <button type="submit">Оновити профіль</button>
+    </form>
+{% endblock %}

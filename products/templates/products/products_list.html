@@ -1,62 +1,61 @@
 {% extends 'products/layout.html' %}
 
 {% block content %}
-    <h2>Список наших товарів</h2>
-    
-    <a href="{% url 'product-create' %}">
-        <button style="background-color: #5cb85c; color: white;">Додати новий товар</button>
-    </a>
-    <br><br>
+<h2>Список наших товарів</h2>
 
-    <table>
-        <thead>
-            <tr>
-                <th>Назва (Деталі)</th>
-                <th>Категорія</th>
-                <th>Ціна</th>
-                <th>Кількість</th>
-                <th>Перегляди</th>
-                <th>Оновити</th>
-                <th>Видалити</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for product in products %}
-            <tr>
-                <td>
-                    <a href="{% url 'product-detail' product.slug %}">{{ product.title }}</a>
-                </td>
-                <td>{{ product.category }}</td>
-                <td>{{ product.price }} грн</td>
-                <td>{{ product.product_qty }}</td>
-                <td>{{ product.reviews_qty }}</td>
-                <td>
-                    <a href="{% url 'product-update' product.slug %}"><button>Оновити</button></a>
-                </td>
-                <td>
-                    <a href="{% url 'product-delete' product.slug %}"><button style="background-color: #d9534f;">Видалити</button></a>
-                </td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+<a href="{% url 'product-create' %}">
+    <button style="background-color: #5cb85c; color: white;">Додати новий товар</button>
+</a>
+<br><br>
 
-    <div class="pagination" style="margin-top: 20px;">
+<table>
+    <thead>
+        <tr>
+            <th>Назва (Деталі)</th>
+            <th>Категорія</th>
+            <th>Ціна</th>
+            <th>Кількість</th>
+            <th>Оновити</th>
+            <th>Видалити</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for product in products %}
+        <tr>
+            <td>
+                <a href="{% url 'product-detail' product.slug %}">{{ product.title }}</a>
+            </td>
+            <td>{{ product.category }}</td>
+            <td>{{ product.price }} грн</td>
+            <td>{{ product.product_qty }}</td>
+            <td>
+                <a href="{% url 'product-update' product.slug %}"><button>Оновити</button></a>
+            </td>
+            <td>
+                <a href="{% url 'product-delete' product.slug %}"><button
+                        style="background-color: #d9534f;">Видалити</button></a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div class="pagination" style="margin-top: 20px;">
+    <span>
+        {% if page_obj.has_previous %}
+        <a href="?page=1">&laquo; first</a>
+        <a href="?page={{ page_obj.previous_page_number }}">previous</a>
+        {% endif %}
+
         <span>
-            {% if page_obj.has_previous %}
-                <a href="?page=1">&laquo; first</a>
-                <a href="?page={{ page_obj.previous_page_number }}">previous</a>
-            {% endif %}
-
-            <span>
-                Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}.
-            </span>
-
-            {% if page_obj.has_next %}
-                <a href="?page={{ page_obj.next_page_number }}">next</a>
-                <a href="?page={{ page_obj.paginator.num_pages }}">last &raquo;</a>
-            {% endif %}
+            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}.
         </span>
-    </div>
+
+        {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}">next</a>
+        <a href="?page={{ page_obj.paginator.num_pages }}">last &raquo;</a>
+        {% endif %}
+    </span>
+</div>
 
 {% endblock %}

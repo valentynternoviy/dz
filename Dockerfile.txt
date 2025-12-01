@@ -1,0 +1,21 @@
+# Базовий образ Python [cite: 432]
+FROM python:3.13-slim
+
+# Встановлюємо робочу папку всередині контейнера [cite: 433]
+WORKDIR /app
+
+# Встановлюємо системні бібліотеки для PostgreSQL та компіляції
+RUN apt-get update && apt-get install -y libpq-dev gcc
+
+# Копіюємо файл вимог і встановлюємо бібліотеки [cite: 434-435]
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Копіюємо весь код проєкту в контейнер [cite: 436]
+COPY . .
+
+# Відкриваємо порт 8000 [cite: 437]
+EXPOSE 8000
+
+# Команда запуску за замовчуванням (через Gunicorn)
+CMD ["gunicorn", "myproject.wsgi:application", "--bind", "0.0.0.0:8000"]

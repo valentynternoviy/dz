@@ -4,7 +4,7 @@ from django.forms import ModelForm, TextInput, Select
 class ProductForm(ModelForm):
     class Meta:
         model = Product
-        # Тут НЕМАЄ 'reviews_qty'
+        
         fields = ['title', 'price', 'product_qty', 'category']
         
         widgets = {

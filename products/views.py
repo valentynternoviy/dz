@@ -3,7 +3,7 @@ from .models import Product, Category
 from .forms import ProductForm
 from django.views.generic import ListView, DetailView, UpdateView, DeleteView
 from django.urls import reverse_lazy
-from django.utils.text import slugify # <--- ВАЖЛИВИЙ ІМПОРТ
+from django.utils.text import slugify
 
 # --- CREATE (Створення) ---
 def create_product(request):
@@ -11,20 +11,14 @@ def create_product(request):
     if request.method == 'POST':
         form = ProductForm(request.POST)
         if form.is_valid():
-            
             new_product = form.save(commit=False)
             new_product.slug = slugify(new_product.title)
             new_product.save()
-            
             return redirect("products-list")
         else:
             error = "Перевірте дані"
-
     form = ProductForm()
-    data = {
-        'form': form,
-        'error': error
-    }
+    data = {'form': form, 'error': error}
     return render(request, 'products/create_product.html', data)
     
 # --- READ (List View - Читання списку) ---
@@ -73,3 +67,17 @@ class ProductDeleteView(DeleteView):
 def categories_list(request):
     categories = Category.objects.all()
     return render(request, 'products/categories.html', {'categories': categories})
+
+# --- НОВИЙ КЛАС ДЛЯ ФІЛЬТРАЦІЇ ---
+# (Його ви, ймовірно, і пропустили)
+class CategoryProductListView(ListView):
+    model = Product
+    template_name = 'products/products_list.html' # Використовуємо старий шаблон!
+    context_object_name = 'products'
+    paginate_by = 5
+
+    def get_queryset(self):
+        # Ця функція фільтрує товари за категорією
+        category_slug = self.kwargs['category_slug']
+        category = Category.objects.get(slug=category_slug)
+        return Product.objects.filter(category=category).order_by('title')
