@@ -17,6 +17,7 @@
             <th>Кількість</th>
             <th>Оновити</th>
             <th>Видалити</th>
+            <th>Купити</th>
         </tr>
     </thead>
     <tbody>
@@ -32,8 +33,18 @@
                 <a href="{% url 'product-update' product.slug %}"><button>Оновити</button></a>
             </td>
             <td>
-                <a href="{% url 'product-delete' product.slug %}"><button
-                        style="background-color: #d9534f;">Видалити</button></a>
+                <a href="{% url 'product-delete' product.slug %}">
+                    <button style="background-color: #d9534f;">Видалити</button>
+                </a>
+            </td>
+
+            <td>
+                <form action="{% url 'cart:cart_add' product.id %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" style="background-color: green; color: white;">
+                        + До кошика
+                    </button>
+                </form>
             </td>
         </tr>
         {% endfor %}

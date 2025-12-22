@@ -55,6 +55,7 @@ INSTALLED_APPS = [
     "rest_framework",
     "rest_framework.authtoken",
     "api",
+    "cart.apps.CartConfig",
 ]
 
 MIDDLEWARE = [
@@ -160,3 +161,4 @@ REST_FRAMEWORK = {
         "rest_framework.permissions.IsAuthenticated",
     ],
 }
+CART_SESSION_ID = "cart"

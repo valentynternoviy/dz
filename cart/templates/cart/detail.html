@@ -1,0 +1,160 @@
+{% extends 'products/layout.html' %}
+
+{% block title %}Ваш кошик{% endblock %}
+
+{% block content %}
+
+<style>
+    /* Стилі для кошика */
+    .cart-container {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 20px;
+        background-color: #fff;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        border-radius: 8px;
+        font-family: Arial, sans-serif;
+    }
+
+    h1 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 30px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+    }
+
+    th,
+    td {
+        padding: 15px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+    }
+
+    th {
+        background-color: #f8f9fa;
+        color: #333;
+        font-weight: bold;
+    }
+
+    tr:hover {
+        background-color: #f1f1f1;
+    }
+
+    .price {
+        color: #2c3e50;
+        font-weight: bold;
+    }
+
+    .total-row td {
+        border-top: 2px solid #333;
+        font-size: 1.2em;
+        font-weight: bold;
+        background-color: #fff;
+    }
+
+    /* Кнопки */
+    .btn {
+        text-decoration: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        font-weight: bold;
+        display: inline-block;
+        transition: background 0.3s;
+    }
+
+    .btn-remove {
+        color: #dc3545;
+        font-size: 0.9em;
+    }
+
+    .btn-remove:hover {
+        text-decoration: underline;
+        color: #a71d2a;
+    }
+
+    .btn-continue {
+        background-color: #6c757d;
+        color: white;
+    }
+
+    .btn-continue:hover {
+        background-color: #545b62;
+    }
+
+    .btn-checkout {
+        background-color: #28a745;
+        color: white;
+        float: right;
+    }
+
+    .btn-checkout:hover {
+        background-color: #218838;
+    }
+
+    .actions {
+        margin-top: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+</style>
+
+<div class="cart-container">
+    <h1>🛒 Ваш кошик покупок</h1>
+
+    {% if cart|length > 0 %}
+    <table>
+        <thead>
+            <tr>
+                <th>Товар</th>
+                <th>Кількість</th>
+                <th>Ціна</th>
+                <th>Сума</th>
+                <th>Дія</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in cart %}
+            {% with product=item.product %}
+            <tr>
+                <td>
+                    {{ product.title }}
+                </td>
+                <td>{{ item.quantity }} шт.</td>
+                <td class="price">{{ item.price }} грн</td>
+                <td class="price">{{ item.total_price }} грн</td>
+                <td>
+                    <a href="{% url 'cart:cart_remove' product.id %}" class="btn-remove">❌ Видалити</a>
+                </td>
+            </tr>
+            {% endwith %}
+            {% endfor %}
+
+            <tr class="total-row">
+                <td colspan="3">Всього до сплати:</td>
+                <td colspan="2">{{ cart.get_total_price }} грн</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="actions">
+        <a href="/" class="btn btn-continue">← Продовжити покупки</a>
+
+        <a href="#" class="btn btn-checkout">Оформити замовлення →</a>
+    </div>
+
+    {% else %}
+    <div style="text-align: center; padding: 50px;">
+        <p style="font-size: 1.5em; color: #777;">Ваш кошик порожній 😔</p>
+        <br>
+        <a href="/" class="btn btn-continue">Перейти до товарів</a>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}
